@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>WebKitty - Caching</title>
+    <meta name="author" content="ArabPixel">
+    <link rel="stylesheet" href="./includes/css/colors/default.css">
+    <link rel="stylesheet" href="./includes/css/layouts/index.css">
+    <link rel="stylesheet" href="./includes/css/cache.css">
+    <link rel="stylesheet" href="./includes/css/sherif-brand.css">
+</head>
+
+<body class="bg-gray-900 text-white cache-page">
+    <div class="sherif-footer">PS4 HOST • SHERIF EID</div>
+    <main class="mainContainer">
+        <section class="cache-screen">
+            <div class="cache-title">Caching WebKitty</div>
+            <div class="progress-bar-wrap" role="progressbar" aria-label="Cache progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+            <div id="cachePercent" aria-live="polite">0%</div>
+            <div class="cache-subtitle" id="cacheStatus">Preparing...</div>
+        </section>
+        <div class="absolute bottom-10 text-center w-full">Firmware-Based Caching System</div>
+        <div id="fwElement" style="bottom: 1rem;" class="absolute text-center w-full"></div>
+    </main>
+
+    <iframe id="cacheFrame" src="about:blank"></iframe>
+
+    <script src="./includes/js/storage.js"></script>
+    <script src="./includes/js/testMode.js"></script>
+    <script src="./includes/js/firmware.js"></script>
+    <script>
+        var fwVersion = getPs4FwVersion();
+        var targetPage = getCachePage(fwVersion);
+
+        var statusEl = document.getElementById('cacheStatus');
+        var fillEl = document.getElementById('progressFill');
+        var percentEl = document.getElementById('cachePercent');
+        var progressWrap = document.querySelector('.progress-bar-wrap');
+        function setCacheProgress(value) {
+            // Do not invent a percentage when the PS4 AppCache API cannot report totals.
+            if (typeof value !== 'number' || !isFinite(value) || value < 0) {
+                percentEl.textContent = '--%';
+                return;
+            }
+            var percent = Math.max(0, Math.min(100, Math.round(value)));
+            fillEl.style.width = percent + '%';
+            percentEl.textContent = percent + '%';
+            progressWrap.setAttribute('aria-valuenow', String(percent));
+        }
+        var frame = document.getElementById('cacheFrame');
+
+        // display firmware
+        document.getElementById('fwElement').textContent = 'Firmware ' + fwVersion
+        // Listen for postMessages from the iframe (iframe_cache.js)
+        window.addEventListener('message', function (event) {
+            var data = event.data;
+            if (!data || !data.type) return;
+
+            if (data.type === 'CACHE_CHECKING') {
+                statusEl.textContent = 'Checking for updates...';
+
+            } else if (data.type === 'CACHE_DOWNLOADING') {
+                statusEl.textContent = 'Caching new files...';
+                setCacheProgress(-1);
+
+            } else if (data.type === 'CACHE_PROGRESS') {
+                if (data.percent >= 0) {
+                    setCacheProgress(data.percent);
+                    statusEl.textContent = 'Caching the update... ' + data.percent + '%';
+                } else if (data.loaded && data.total) {
+                    setCacheProgress((data.loaded / data.total) * 100);
+                    statusEl.textContent = 'Caching the update... (' + data.loaded + ' of ' + data.total + ')';
+                } else {
+                    statusEl.textContent = 'Caching the updates...';
+                }
+
+            } else if (data.type === 'CACHE_COMPLETE') {
+                setCacheProgress(100);
+                statusEl.textContent = 'Cache complete! Redirecting...';
+                setTimeout(function () {
+                    window.location.replace(mainPage);
+                }, 1000);
+
+            } else if (data.type === 'CACHE_UPDATED') {
+                setCacheProgress(100);
+                statusEl.textContent = 'Updated to latest version! Redirecting...';
+                setTimeout(function () {
+                    window.location.replace(mainPage);
+                }, 1000);
+
+            } else if (data.type === 'CACHE_UP_TO_DATE') {
+                setCacheProgress(100);
+                statusEl.textContent = 'Already up to date! Redirecting...';
+                setTimeout(function () {
+                    window.location.replace(mainPage);
+                }, 800);
+
+            } else if (data.type === 'CACHE_ERROR') {
+                var reason = data.reason || 'Unknown error';
+                statusEl.textContent = 'Cache error: ' + reason;
+                setTimeout(function () {
+                    // window.location.replace(mainPage);
+                }, 3000);
+            }
+        }, false);
+
+        // Load the firmware-based cache page into the hidden iframe
+        statusEl.textContent = 'Starting cache for firmware ' + (fwVersion || 'unknown') + '...';
+        frame.src = targetPage;
+    </script>
+</body>
+
+</html>

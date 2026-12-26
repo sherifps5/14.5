@@ -1,0 +1,180 @@
+```css
+/* =========================================================
+   SHERIF EID GAMING HOST - TRANSPARENT NEON THEME
+   Presentation-only layer. Exploit and payload scripts untouched.
+   Compatible with the PS4 WebKit browser.
+   ========================================================= */
+
+/* Keep one full-screen artwork behind every page and state. */
+html {
+    min-height: 100%;
+    background: #06112b !important;
+}
+
+html body {
+    min-height: 100vh !important;
+    margin: 0;
+    color: #ffffff !important;
+    background-color: #06112b !important;
+    background-image: url("../assets/sherif-neon-bg.jpg") !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: 100% 100% !important;
+}
+
+/* Remove the separate floating name/phone badge. */
+html body .sherif-brand {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Keep artwork visible through page wrappers. */
+html body .mainContainer,
+html body main,
+html body section,
+html body #initial-screen,
+html body #exploit-main-screen,
+html body .cache-screen {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Transparent main backgrounds. */
+html body .bg-gray-900,
+html body #initial-screen.compact {
+    background-color: rgba(3, 12, 34, 0.18) !important;
+    background-image: none !important;
+}
+
+/* Glass panels. */
+html body .bg-gray-800,
+html body #exploit-status-panel,
+html body #payloadsSection,
+html body #choosejb-initial,
+html body #default-tab-content {
+    background-color: rgba(4, 19, 53, 0.68) !important;
+    background-image: none !important;
+    border: 1px solid rgba(60, 220, 255, 0.42) !important;
+    border-radius: 14px !important;
+}
+
+/* Tabs and action sections. */
+html body .bg-gray-700,
+html body .bg-gray-700\/60,
+html body .tabs,
+html body #henSelection,
+html body #exploitActions {
+    background-color: rgba(8, 37, 87, 0.48) !important;
+}
+
+/* Cache page background. */
+html body.cache-page {
+    background-color: #06112b !important;
+    background-image: url("../assets/sherif-neon-bg.jpg") !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: 100% 100% !important;
+}
+
+html body.cache-page .mainContainer,
+html body.cache-page .cache-screen {
+    background: transparent !important;
+}
+
+/* Cache title. */
+html body .cache-title {
+    color: #ffe16a !important;
+    font-weight: 900 !important;
+    text-shadow: 0 2px 5px #06112b, 0 0 13px rgba(255, 205, 55, 0.8) !important;
+}
+
+html body .cache-subtitle {
+    color: #ffffff !important;
+    text-shadow: 0 1px 4px #00102f !important;
+}
+
+/* Progress bar. */
+html body .progress-bar-wrap {
+    width: 78vw !important;
+    max-width: 440px !important;
+    height: 13px !important;
+    border: 1px solid #00e5ff !important;
+    background: rgba(0, 12, 35, 0.72) !important;
+    box-shadow: 0 0 12px rgba(0, 220, 255, 0.45) !important;
+}
+
+html body .progress-bar-fill {
+    background: linear-gradient(90deg, #087cff, #00e5ff, #a5f3fc) !important;
+    box-shadow: 0 0 14px #00dcff !important;
+}
+
+html body #cachePercent {
+    color: #ffffff !important;
+    text-shadow: 0 0 10px #00cfff !important;
+}
+
+/* Blue glass controls. */
+html body button,
+html body input[type="button"],
+html body input[type="submit"] {
+    border: 1px solid rgba(70, 225, 255, 0.58) !important;
+    border-radius: 9px !important;
+    color: #ffffff !important;
+    background-color: rgba(12, 75, 145, 0.66) !important;
+    box-shadow: 0 2px 10px rgba(0, 190, 255, 0.16) !important;
+}
+
+html body button:active,
+html body input[type="button"]:active,
+html body input[type="submit"]:active {
+    background-color: rgba(0, 190, 255, 0.72) !important;
+}
+
+/* Selected firmware and tabs. */
+html body .fwSelected,
+html body .tabs button[aria-selected="true"] {
+    color: #ffffff !important;
+    background-color: rgba(0, 155, 220, 0.72) !important;
+    border-color: #00e5ff !important;
+}
+
+/* Readable text. */
+html body h1,
+html body h2,
+html body h3,
+html body label,
+html body .text-white {
+    text-shadow: 0 1px 4px rgba(0, 8, 28, 0.75);
+}
+
+/* Footer signature. */
+html body .sherif-footer {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 5px !important;
+    z-index: 900 !important;
+    color: rgba(235, 250, 255, 0.9) !important;
+    font: 700 10px Arial, sans-serif !important;
+    text-align: center !important;
+    pointer-events: none !important;
+    text-shadow: 0 1px 4px #00102f !important;
+}
+
+html body.cache-page .sherif-footer {
+    display: none !important;
+}
+
+/* PS4 browser viewport sizing. */
+@media (max-width: 900px) {
+    html body {
+        background-size: 100% 100% !important;
+    }
+
+    html body .bg-gray-800,
+    html body #exploit-status-panel,
+    html body #payloadsSection {
+        background-color: rgba(4, 19, 53, 0.76) !important;
+    }
+}
+```
