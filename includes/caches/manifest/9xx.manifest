@@ -1,11 +1,11 @@
 CACHE MANIFEST
 # v2.7
-# Generated on 2026-12-17
+# Generated on 2026-12-28
 
 CACHE:
-../../../includes/css/sherif-brand.css
-../../../includes/assets/sherif-neon-bg.webp
-../../../includes/assets/sherif-neon-bg.jpg
+../../../cache.html
+../../../includes/assets/sherif-bg.jpg
+../../../includes/css/sherif-custom.css
 ../../../
 ../../../index.html
 ../../../exploit.html
@@ -27,6 +27,7 @@ CACHE:
 ../../../includes/js/utilities.js
 ../../../includes/js/languages/ar.js
 ../../../includes/js/languages/en.js
+../../../includes/js/languages/it.js
 ../../../includes/js/languages/de.js
 ../../../includes/js/languages/tr.js
 ../../../includes/js/languages/zh-cn.js
@@ -37,6 +38,8 @@ CACHE:
 ../../../includes/js/languages/vi-vn.js
 ../../../includes/js/languages/idn.js
 ../../../includes/js/languages/ja.js
+../../../includes/js/languages/pl.js
+../../../includes/js/languages/sk.js
 ../../../includes/assets/icons/webkitty.svg
 ../../../includes/assets/icons/favicon.ico
 ../../../includes/js/deliverPayload.js
@@ -53,7 +56,6 @@ CACHE:
 ../../../includes/payloads/Bins/ps4-restore.bin
 ../../../includes/payloads/Bins/db-rebuilder-v0.2.bin
 ../../../includes/payloads/Bins/ps4-websrv.bin
-../../../includes/payloads/Bins/ps4debug-ng_v1.3.4.bin
 ../../../includes/payloads/Bins/elfldr.bin
 ../../../includes/payloads/Bins/elfldr.elf
 ../../../includes/payloads/Bins/ps4-kernel-dumper.bin
@@ -65,9 +67,8 @@ CACHE:
 ../../../includes/payloads/HEN/goldhen_v2.4b18.12.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.13.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.14.bin
-../../../includes/payloads/HEN/goldhen_v2.4b19.2.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b19.bin
-../../../includes/payloads/HEN/goldhen_v2.4b18.9.bin
+../../../includes/payloads/HEN/goldhen_v2.4b19.3.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.10.bin
 ../../../includes/payloads/HEN/PS4HEN.bin
 ../../../includes/payloads/HEN/nexHEN-ps4.bin
@@ -78,6 +79,10 @@ CACHE:
 ../../../includes/css/colors/default.css
 ../../../includes/css/colors/vibrant.css
 ../../../includes/css/colors/catppuccino.css
+../../../includes/css/colors/noir.css
+../../../includes/css/colors/crimson.css
+../../../includes/css/colors/matrix.css
+../../../includes/css/colors/white.css
 ../../../includes/assets/icons/cat-paw-btns.svg
 ../../../includes/assets/icons/cat-paw.svg
 ../../../includes/assets/icons/peeking-cat.svg

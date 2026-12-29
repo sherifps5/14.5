@@ -1,0 +1,69 @@
+/*
+ * Sherif Eid - offline background and transparent GoldHEN options
+ * Presentation-only layer. Original exploit and payload logic is unchanged.
+ */
+html, body {
+    min-height: 100%;
+    background-color: #06132d !important;
+    background-image: url("../assets/sherif-bg.jpg") !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+}
+
+body {
+    background-attachment: scroll !important;
+}
+
+.mainContainer,
+#initial-screen,
+#exploit-main-screen {
+    background: transparent !important;
+}
+
+/* Transparent GoldHEN / HEN selection panel */
+#choosejb-initial {
+    background: rgba(3, 12, 32, 0.34) !important;
+    border: 2px solid rgba(255, 205, 70, 0.88) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 0 16px rgba(255, 190, 35, 0.24) !important;
+}
+
+/* Keep each option readable while allowing the artwork to show through */
+#choosejb-initial label {
+    background: rgba(4, 17, 43, 0.34) !important;
+    border: 1px solid rgba(255, 213, 105, 0.52) !important;
+}
+
+#choosejb-initial label:hover,
+#choosejb-initial label:focus-within {
+    background: rgba(10, 34, 73, 0.52) !important;
+    border-color: #ffd66b !important;
+}
+
+#choosejb-initial h3,
+#choosejb-initial span {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95) !important;
+}
+
+/* Keep cache and exploit page content readable over the same artwork */
+.cache-screen,
+#console {
+    background: transparent !important;
+}
+
+.cache-title,
+.cache-subtitle,
+#fwElement,
+#console {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95) !important;
+}
+
+.progress-bar-wrap {
+    background: rgba(0, 8, 25, 0.62) !important;
+    border: 1px solid rgba(255, 211, 94, 0.65) !important;
+}
+
+.progress-bar-fill {
+    background: linear-gradient(90deg, #e9a900, #ffe28a) !important;
+}

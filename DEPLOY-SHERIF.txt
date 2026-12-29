@@ -1,4 +1,0 @@
-GitHub Pages deployment\n\nRepository name should be: 14.4\nExpected URL: https://sherifps5.github.io/14.4/\nPublish from the repository root (or the root folder containing index.html).\nKeep HTTPS enabled. The old automatic redirect to webkitty.arabpixel.net has been removed.\nThe optional external PayLoader link remains HTTPS.\n\nAll original exploit, payload, cache, and source files were retained; only branding, cache display, metadata, and obsolete host redirection were adjusted.\n
-The user's supplied sherif-neon-bg.webp is installed as the shared background on index, cache, and exploit pages.
-
-GoldHEN payload update: added GoldHEN v2.4b19.2 as the latest selectable payload; the previous v2.4b19 and older payloads remain available. The 14.05 GoldHEN payload compatibility does not itself add a 14.05 WebKit/kernel exploit chain to this host.

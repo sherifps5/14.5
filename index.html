@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
     <title>WebKitty</title>
     <meta name="description"
-        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.04." />
+        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.05." />
     <meta name="author" content="ArabPixel">
     <meta name="keywords"
         content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, WebKitty, PSFree Enhanced, cssfontface, lapse, netctrl, slopkit, relapse">
@@ -16,19 +16,39 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="WebKitty">
     <meta property="og:description"
-        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.04.">
-    <meta property="og:image" content="https://sherifps5.github.io/14.4/includes/assets/icons/webkitty.svg">
-    <meta property="og:url" content="https://sherifps5.github.io/14.4/">
+        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.05.">
+    <meta property="og:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
+    <meta property="og:url" content="http://webkitty.arabpixel.net">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="WebKitty">
     <meta name="twitter:description"
-        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.04.">
-    <meta name="twitter:image" content="https://sherifps5.github.io/14.4/includes/assets/icons/webkitty.svg">
+        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.05.">
+    <meta name="twitter:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
     <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" id="main-stylesheet" href="">
     <link rel="stylesheet" id="color-stylesheet" href="">
+    <style>
+        /* Internet connectivity indicator (independent of WebKitty themes) */
+        #internetStatus {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            color: #9ca3af !important;
+            line-height: 1;
+            transition: color 180ms ease;
+        }
+        #internetStatus svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+            stroke: currentColor;
+        }
+        #internetStatus.is-online { color: #22c55e !important; }
+        #internetStatus.is-offline { color: #ef4444 !important; }
+    </style>
     <script>
         // Prevent "Theme Flash" by applying the href before the body renders
         var savedTheme = localStorage.getItem('theme') || "index";
@@ -45,13 +65,24 @@
         else
             document.dir = "ltr";
 
-        // Keep GitHub Pages on HTTPS; do not redirect users to the original host.
+        // redirect to http request
+        var goToHttps = localStorage.getItem("dontHTTPS") != "1";
+        var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
+        var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
+        var isCurrentHTTPS = window.location.protocol === 'https:';
+        if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
+            if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
+                window.abortLoading = true;
+                window.location.href = "http://webkitty.arabpixel.net";
+            } else {
+                localStorage.setItem("dontHTTPS", "1");
+            }
+        }
     </script>
-    <link rel="stylesheet" href="./includes/css/sherif-brand.css">
+    <link rel="stylesheet" href="./includes/css/sherif-custom.css">
 </head>
 
 <body class="bg-gray-900 text-white">
-    <div class="sherif-footer">PS4 HOST • SHERIF EID</div>
     <main class="mainContainer">
         <section id="initial-screen" class="relative flex flex-col items-center justify-center min-h-screen p-6 transition-opacity duration-700
             opacity-100">
@@ -92,10 +123,22 @@
                         </svg>
                     </button>
                 </div>
-                <button id="updateCache"
-                    class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
-                    Update Cache
-                </button>
+                <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <span id="internetStatus" role="status" aria-label="Checking internet connection"
+                        title="Checking internet connection" aria-live="polite">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M2 12h20"></path>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </span>
+                    <button id="updateCache"
+                        class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
+                        Update Cache
+                    </button>
+                </div>
             </header>
 
             <!-- PS Button -->
@@ -124,7 +167,7 @@
                 <p id="exploitChainLabel" class="text-white/70 text-lg mb-4">-</p>
             </div>
             <a class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                href="https://webkitty.arabpixel.net/" style="text-decoration: none;">
+                href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
                 <button
                     class="bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
                     payloads using a PayLoader - External link</button>
@@ -412,7 +455,7 @@
                     </div>
                     <a hidden
                         class="secondHostBtn w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                        href="https://webkitty.arabpixel.net/" style="text-decoration: none;">
+                        href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
                         <button
                             class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
                             payloads using a payload loader - External link</button>
@@ -447,11 +490,11 @@
                     <p id="fw13">13.xx</p>
                     <p id="fw140x">14.0x</p>
                     <p id="fw1404">14.04</p>
-                    <p id="fw1405">14.05*</p>
+                    <p id="fw1405">14.05</p>
                 </div>
             </div>
             <small id="payloaderFirmwareSemiSupported">
-                <i class="text-white/70">* 14.05: GoldHEN payload listing only; a compatible exploit chain is still required. Loading payloads through a HEN Payload Loader server is supported.</i>
+                <i class="text-white/70">* Loading payloads through a HEN Payload Loader server is supported.</i>
             </small>
             <h3 class="text-l font-bold mt-4 mb-2" id="creditsHeader">Credits</h3>
             <div class="flex flex-wrap justify-around text-sm text-white/70 mb-2">
@@ -498,16 +541,16 @@
                 <h3 class="text-lg font-semibold mb-2" id="ghVer">GoldHEN Versions</h3>
                 <div class="radio-group space-y-2">
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="goldhen" value="GHv2.4b19.2" onchange="setGoldHENVer(this.value);">
-                        <p>GoldHEN v2.4b19.2 - </p>
+                        <input type="radio" name="goldhen" value="GHv2.4b19.3" onchange="setGoldHENVer(this.value);">
+                        <p>GoldHEN v2.4b19.3 - </p>
                         <pre id="latestVer"> Latest</pre>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="goldhen" value="GHv2.4b19" onchange="setGoldHENVer(this.value);">
-                        <p>GoldHEN v2.4b19</p>
                     </label>
                     <details>
                         <summary>Other versions</summary>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b19" onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b19</p>
+                        </label>
                         <label class="flex items-center text-white/80">
                             <input type="radio" name="goldhen" value="GHv2.4b18.14" onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.14</p>
@@ -526,11 +569,6 @@
                             <input type="radio" name="goldhen" value="GHv2.4b18.10"
                                 onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.10</p>
-                        </label>
-                        <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.9"
-                                onchange="setGoldHENVer(this.value);">
-                            <p>GoldHEN v2.4b18.9</p>
                         </label>
                     </details>
                 </div>
@@ -593,6 +631,10 @@
                     <label class="flex items-center text-white/80" id="slopkitBlackpoolExp">
                         <input type="radio" name="exploitChain" value="13" onchange="exploitChain(this.value);">
                         <p id="slopkitBlackpool">Slopkit Blackpool</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="exlpoExp">
+                        <input type="radio" name="exploitChain" value="14" onchange="exploitChain(this.value);">
+                        <p id="exlpo">Exlpo</p>
                     </label>
                 </div>
             </div>
@@ -721,11 +763,21 @@
                             onchange="saveLanguage(this.value);">
                         <p>日本語</p>
                     </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="pl" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Polski</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="sk" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Slovenčina</p>
+                    </label>
                 </div>
             </div>
             <div id="chooseTheme" class="mb-4 flex">
                 <h3 class="text-lg font-semibold mb-2" id="layout">Layout</h3>
-                <div class="radio-group space-y-2 flex flex-wrap flex-row" id="layouts">
+                <div class="radio-group flex flex-col gap-1" id="layouts">
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="theme" value="index" onchange="setLayout(this.value);">
                         <p id="defaultTheme">Default</p>
@@ -737,7 +789,7 @@
                 </div>
                 <!-- Color  -->
                 <h3 class="text-lg font-semibold mb-2" id="themeWord">Theme</h3>
-                <div class="radio-group space-y-2 flex flex-wrap" id="colors">
+                <div class="radio-group grid grid-cols-2 gap-x-4 gap-y-2" id="colors">
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="colorTheme" value="default" onchange="setTheme(this.value);">
                         <p id="defaultColor">Default</p>
@@ -749,6 +801,22 @@
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="colorTheme" value="catppuccino" onchange="setTheme(this.value);">
                         <p id="catppuccinoColor">Catppuccino</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="noir" onchange="setTheme(this.value);">
+                        <p id="noirColor">Noir</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="crimson" onchange="setTheme(this.value);">
+                        <p id="crimsonColor">Crimson</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="matrix" onchange="setTheme(this.value);">
+                        <p id="matrixColor">Matrix</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="white" onchange="setTheme(this.value);">
+                        <p id="whiteColor">White</p>
                     </label>
                 </div>
             </div>
@@ -803,10 +871,7 @@
             var entry = document.createElement('span');
             entry.style.color = '#f87171';
             entry.style.whiteSpace = 'pre-wrap';
-            entry.textContent = title + '
-' + details + '
-
-';
+            entry.textContent = title + '\n' + details + '\n\n';
             errorConsole.appendChild(entry);
 
             var consolePanel = document.getElementById('DebugConsole');
@@ -815,10 +880,7 @@
 
         window.onerror = function (msg, url, lineno, colno, error) {
             var stack = error && error.stack ? error.stack : 'No stack trace';
-            var details = 'URL: ' + url + '
-Line: ' + lineno + ', Col: ' + colno + '
-
-' + stack;
+            var details = 'URL: ' + url + '\nLine: ' + lineno + ', Col: ' + colno + '\n\n' + stack;
             console.error('[onerror]', msg, url, lineno, colno, stack);
             reportGlobalError('Error: ' + msg, details);
             return true;
@@ -828,10 +890,7 @@ Line: ' + lineno + ', Col: ' + colno + '
         window.addEventListener('unhandledrejection', function (event) {
             var reason = event.reason;
             var msg = reason instanceof Error
-                ? reason.message + '
-
-Stack:
-' + reason.stack
+                ? reason.message + '\n\nStack:\n' + reason.stack
                 : String(reason);
             console.error('[unhandledrejection]', reason);
             reportGlobalError('Unhandled Promise Rejection:', msg);
@@ -883,6 +942,63 @@ Stack:
     <script src="./includes/js/autoJbRetry.js"></script>
     <script src="./includes/js/events.js"></script>
     <script src="./includes/js/payloadsHandler.js"></script>
+    <script>
+        // Perform one lightweight internet reachability check per page load.
+        // This is independent of the offline cache and does not delay WebKitty startup.
+        (function () {
+            function checkInternetConnection() {
+                var indicator = document.getElementById('internetStatus');
+                if (!indicator) return;
+
+                var finished = false;
+                var pingImage = new Image();
+                var timeoutId = setTimeout(function () {
+                    setConnectionStatus(false);
+                }, 5000);
+
+                function setConnectionStatus(isOnline) {
+                    if (finished) return;
+                    finished = true;
+                    clearTimeout(timeoutId);
+                    pingImage.onload = null;
+                    pingImage.onerror = null;
+
+                    var statusClass = isOnline ? 'is-online' : 'is-offline';
+                    var statusColor = isOnline ? '#22c55e' : '#ef4444';
+                    var globe = indicator.querySelector('svg');
+
+                    indicator.classList.remove('is-online', 'is-offline');
+                    indicator.classList.add(statusClass);
+
+                    // Apply the status color directly to both the wrapper and SVG.
+                    // This avoids theme CSS or inherited styles overriding the icon.
+                    indicator.style.setProperty('color', statusColor, 'important');
+                    if (globe) {
+                        globe.style.setProperty('color', statusColor, 'important');
+                        globe.style.setProperty('stroke', statusColor, 'important');
+                        globe.setAttribute('stroke', statusColor);
+                    }
+
+                    indicator.setAttribute('aria-label', isOnline
+                        ? 'Internet connection available'
+                        : 'Google could not be reached');
+                    indicator.title = isOnline
+                        ? 'Internet connection available'
+                        : 'Google could not be reached';
+                }
+
+                pingImage.onload = function () { setConnectionStatus(true); };
+                pingImage.onerror = function () { setConnectionStatus(false); };
+                pingImage.src = 'https://www.google.com/favicon.ico?webkitty-connectivity=' + new Date().getTime();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', checkInternetConnection);
+            } else {
+                checkInternetConnection();
+            }
+        })();
+    </script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             if (window.abortLoading) return;
